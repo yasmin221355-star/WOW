@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملاذك الآمن | ✨</title>
+    <style>
+        :root { --primary: #a389d4; --accent: #ffdde1; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; overflow-x: hidden; color: #444;
+            background: linear-gradient(-45deg, #fdfbfb, #ebf5fb, #fff5f5, #f5f9ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .emoji-fly { position: fixed; bottom: -50px; z-index: -1; font-size: 28px; animation: flyUp 10s linear infinite; opacity: 0.6; }
+        @keyframes flyUp { from { transform: translateY(0) rotate(0deg); left: var(--x); } to { transform: translateY(-120vh) rotate(720deg); left: var(--x); } }
+        header { text-align: center; padding: 60px 20px; animation: fadeInDown 1.2s; }
+        header h1 { font-size: 2.8rem; background: linear-gradient(to right, #a389d4, #ff9a9e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; font-weight: 700; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; padding: 20px; max-width: 1200px; margin: auto; }
+        .card {
+            background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(15px); border-radius: 40px; padding: 40px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; justify-content: space-between; min-height: 420px; transition: 0.4s;
+        }
+        .card:hover { transform: translateY(-10px); background: #fff; box-shadow: 0 20px 40px rgba(163, 137, 212, 0.15); }
+        .s1 { border-top: 8px solid #a1c4fd; } .s2 { border-top: 8px solid #ffdde1; }
+        .display-text { font-size: 1.2rem; line-height: 1.8; color: #555; margin: 20px 0; min-height: 150px; display: flex; align-items: center; justify-content: center; font-weight: 500; }
+        #photo-wrap { display: none; width: 100%; height: 220px; border-radius: 20px; overflow: hidden; margin-bottom: 15px; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        #my-photo { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        button { background: linear-gradient(135deg, #a389d4 0%, #8e74be 100%); color: white; border: none; padding: 15px 40px; border-radius: 50px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        button:hover { transform: scale(1.1); box-shadow: 0 10px 20px rgba(163, 137, 212, 0.3); }
+    </style>
+</head>
+<body>
+    <header><h1>✨ مَلاذك الآمن ✨</h1></header>
+    <div class="container">
+        <div class="card s2">
+            <div>
+                <span style="font-size: 4rem;">🎁</span>
+                <h2 style="color:#f29fa9">مفاجأة ليك</h2>
+                <div id="photo-wrap"><img id="my-photo" src=""></div>
+                <div id="t5" class="display-text">مستعد للمفاجأة؟</div>
+            </div>
+            <button id="btn-surprise" onclick="showSurprise()">افتح المفاجأة 🎁</button>
+        </div>
+
+        <div class="card s1">
+            <div>
+                <span style="font-size: 4rem;">💭</span>
+                <h2 style="color:#7fa9ee">فاكر لما؟</h2>
+                <div id="t2" class="display-text">لحظات مفيش زيها.. فاكر؟</div>
+            </div>
+            <button onclick="nextMemory()">ذكرى تانية ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // الروابط المباشرة اللي إنتي بعتيها
+        const img1 = "https://i.ibb.co/7xW9hqw4/1.jpg"; 
+        const img2 = "https://i.ibb.co/LzDCBr44/2.jpg";
+
+        const memories = [
+            "1. فاكر اول مرة اتكلمنا.. انت كنت مستغرب مين ياسمين اللي ظهرت في حياتك فجأة كدة و مش فاهم ازاي و منين و امتى👀❤️",
+            "2. فاكر اول شات بينا؟ قولتلي بالنص: انا كنت مش طايق الكائن اللي اسمه ياسمين ده اللي ظهر ف حياتي و ف كل كول مع رحمة و كدة.. بس بجد معرفة لذيذة و شكلها مطولة و اهو الحمدلله طولت😉❤️",
+            "3. فاكر اول مرة اتقابلنا؟ كانت مقابلة غريبة فشخ و كإننا عارفين بعض و بنتقابل كل يوم😂🥰",
+            "4. فاكر الهدية؟ على فكرة معايا Screen record مدته دقيقة ليك و انت بتعمل unboxing بس للاسف ملحقتش لقطة حضن المخدة🌚"
+        ];
+
+        let mIdx = 0;
+        function nextMemory() {
+            const el = document.getElementById('t2');
+            el.style.opacity = 0;
+            setTimeout(() => {
+                el.innerText = memories[mIdx];
+                el.style.opacity = 1;
+                mIdx = (mIdx + 1) % memories.length;
+            }, 300);
+        }
+
+        let pIdx = 1;
+        function showSurprise() {
+            const wrap = document.getElementById('photo-wrap');
+            const img = document.getElementById('my-photo');
+            const btn = document.getElementById('btn-surprise');
+            const text = document.getElementById('t5');
+            wrap.style.display = 'block';
+            if(btn.innerText.includes("افتح")) {
+                img.src = img1;
+                text.innerText = "أول صورة لينا.. فاكرها؟ ❤️";
+                btn.innerText = "اللي بعدها ✨";
+            } else {
+                pIdx = pIdx === 1 ? 2 : 1;
+                img.style.opacity = 0;
+                setTimeout(() => {
+                    img.src = (pIdx === 1) ? img1 : img2;
+                    img.style.opacity = 1;
+                    text.innerText = (pIdx === 1) ? "أول صورة لينا.. فاكرها؟ ❤️" : "ضحكتك هنا الدنيا وما فيها..";
+                }, 300);
+            }
+        }
+
+        const emojis = ['✨', '🌸', '🤍', '🌙', '⭐', '🎈'];
+        setInterval(() => {
+            const e = document.createElement('div');
+            e.className = 'emoji-fly';
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.setProperty('--x', Math.random() * 100 + 'vw');
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 10000);
+        }, 2000);
+    </script>
+</body>
+</html>
